@@ -6,6 +6,7 @@ const FRICTION = 20.0
 const JUMP_VELOCITY = -220.0
 const BOUNCE_VELOCITY = -210.0
 const KNOCKBACK_FRICTION = 18.0
+const DIE_ANIM_INITIAL_VELOCITY = -300
 
 ## States
 var knocked_back: bool = false
@@ -41,10 +42,16 @@ var in_damage_cooldown = false
 @export var leaves: LeafComponent
 @export var beginning: Node2D
 
+# States
 var can_move = true
+var died = false
+
+# Link with GUI
+@export var fade_away_animation_player: AnimationPlayer
 
 func _ready() -> void:
 	load_data_from_globals()
+	health.died.connect(die)
 
 func _physics_process(delta: float) -> void:
 	if not knocked_back and can_move:
@@ -210,8 +217,9 @@ func _on_area_entered(area: Area2D):
 			else:
 				get_hit_by_enemy(area)
 	elif area.is_in_group("Lava"):
-		position = beginning.position
 		health.take_damage(2)
+		if not died:
+			position = beginning.position
 	elif area.is_in_group("Collectible"):
 		if area.type == "Leaf":
 			leaves.add_leaves(area.value)
@@ -219,3 +227,15 @@ func _on_area_entered(area: Area2D):
 	elif area.is_in_group("Meteor"):
 		get_hit_by_enemy(area)
 	
+	
+func die():
+	died = true
+	$CollisionShape2D.queue_free() 
+	$Area2D.queue_free()
+	can_move = false
+	$AnimatedSprite2D.play("fall")
+	$Camera2D.top_level = true
+	$Camera2D.position.x = position.x
+	$Camera2D.position.y = position.y
+	fade_away_animation_player.play("die")
+	self.velocity.y = DIE_ANIM_INITIAL_VELOCITY

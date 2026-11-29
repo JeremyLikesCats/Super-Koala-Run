@@ -1,5 +1,115 @@
 [gd_scene format=3 uid="uid://dr1ws1phikj6n"]
 
+[ext_resource type="Texture2D" uid="uid://njchxfmsrtux" path="res://assets/Collectibles/Leaf.png" id="1_08a8y"]
+[ext_resource type="FontFile" uid="uid://cv6v8r6wsq8ii" path="res://fonts/monogram-extended.ttf" id="2_7yii4"]
+[ext_resource type="Script" uid="uid://n31fst6x6oqi" path="res://scripts/LeavesDisplayLabel.gd" id="3_4yt8u"]
+[ext_resource type="Script" uid="uid://bgfqy6744ovgh" path="res://scripts/hearts_display.gd" id="4_p54wi"]
+[ext_resource type="Texture2D" uid="uid://cjq4vd54aiy6m" path="res://assets/GUI/empty_heart.png" id="5_xki8e"]
+[ext_resource type="Texture2D" uid="uid://s4apyoxunkcn" path="res://assets/GUI/Heart.png" id="6_v3be1"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_xqxrh"]
+font = ExtResource("2_7yii4")
+
+[sub_resource type="Animation" id="Animation_xumcf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../GUI/FadeAway:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../GUI/FadeAway:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_xncab"]
+resource_name = "dim"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../GUI/FadeAway:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 0.050765734),
+"update": 0,
+"values": [0.0, 0.3]
+}
+
+[sub_resource type="Animation" id="Animation_x5qxs"]
+resource_name = "fade_in"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../GUI/FadeAway:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1.6, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_87wcp"]
+resource_name = "fade_away"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../GUI/FadeAway:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1.6, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_f3p5f"]
+resource_name = "undim"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../GUI/FadeAway:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 0.050765734),
+"update": 0,
+"values": [0.3, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qupqx"]
+_data = {
+&"RESET": SubResource("Animation_xumcf"),
+&"dim": SubResource("Animation_xncab"),
+&"fade_in": SubResource("Animation_x5qxs"),
+&"fade_to_black": SubResource("Animation_87wcp"),
+&"undim": SubResource("Animation_f3p5f")
+}
+
 [node name="GUI" type="Control" unique_id=1967645046]
 layout_mode = 3
 anchors_preset = 15
@@ -7,3 +117,63 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="LeavesDisplay" type="Control" parent="." unique_id=1496795998]
+anchors_preset = 0
+offset_top = 24.0
+offset_right = 40.0
+offset_bottom = 64.0
+
+[node name="TextureRect" type="TextureRect" parent="LeavesDisplay" unique_id=800995627]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 24.0
+offset_bottom = 24.0
+texture = ExtResource("1_08a8y")
+
+[node name="Label" type="Label" parent="LeavesDisplay" unique_id=463951130]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 8.0
+offset_right = 88.0
+offset_bottom = 24.0
+text = "Leaves"
+label_settings = SubResource("LabelSettings_xqxrh")
+script = ExtResource("3_4yt8u")
+
+[node name="HeartsDisplay" type="Control" parent="." unique_id=26791538]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_p54wi")
+
+[node name="EmptyHearts" type="TextureRect" parent="HeartsDisplay" unique_id=848975452]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 24.0
+offset_bottom = 24.0
+texture = ExtResource("5_xki8e")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="FullHearts" type="TextureRect" parent="HeartsDisplay" unique_id=1351953003]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 24.0
+offset_bottom = 24.0
+texture = ExtResource("6_v3be1")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="FadeAway" type="ColorRect" parent="." unique_id=204284208]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 192.0
+offset_bottom = 128.0
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="FadeAway" unique_id=1824138445]
+libraries/ = SubResource("AnimationLibrary_qupqx")

@@ -6,22 +6,18 @@
 [ext_resource type="PackedScene" uid="uid://rxgtodip5eyo" path="res://scenes/player.tscn" id="2_ix073"]
 [ext_resource type="Script" uid="uid://dgmr6w5it3u7u" path="res://scripts/boss.gd" id="4_0hs51"]
 [ext_resource type="Texture2D" uid="uid://d4h577rhdf1xp" path="res://assets/Boss1doorclosed-Sheet.png" id="4_oxome"]
-[ext_resource type="Texture2D" uid="uid://njchxfmsrtux" path="res://assets/Collectibles/Leaf.png" id="6_7enqs"]
 [ext_resource type="Texture2D" uid="uid://detjhfol2e8oi" path="res://assets/BossBricks.png" id="6_pgovj"]
 [ext_resource type="FontFile" uid="uid://cv6v8r6wsq8ii" path="res://fonts/monogram-extended.ttf" id="7_i6tg6"]
 [ext_resource type="Texture2D" uid="uid://bq2n67cifneav" path="res://assets/BossCrackedGround-Sheet.png" id="7_pgovj"]
 [ext_resource type="Script" uid="uid://chicamcjl05as" path="res://scripts/health_component.gd" id="7_sib15"]
 [ext_resource type="Texture2D" uid="uid://dn0fkkcpsv7nd" path="res://assets/wall_overlay.png" id="7_yftjd"]
 [ext_resource type="Texture2D" uid="uid://coglui72gnu8r" path="res://assets/BossFire-Sheet.png" id="8_oxome"]
-[ext_resource type="Script" uid="uid://n31fst6x6oqi" path="res://scripts/LeavesDisplayLabel.gd" id="8_r23pc"]
-[ext_resource type="Script" uid="uid://bgfqy6744ovgh" path="res://scripts/hearts_display.gd" id="9_a04ue"]
 [ext_resource type="Script" uid="uid://cu51rudt6b7nh" path="res://scenes/levels/cracked_ground.gd" id="9_bis03"]
-[ext_resource type="Texture2D" uid="uid://cjq4vd54aiy6m" path="res://assets/GUI/empty_heart.png" id="10_1vnmc"]
-[ext_resource type="Texture2D" uid="uid://s4apyoxunkcn" path="res://assets/GUI/Heart.png" id="11_0k0xf"]
 [ext_resource type="Texture2D" uid="uid://m8e26cddpyo7" path="res://assets/GUI/Dialogue/Characters/player_left.png" id="12_r23pc"]
 [ext_resource type="Texture2D" uid="uid://x8ktcrjr8ljy" path="res://assets/GUI/Dialogue/Boxes/box_left.png" id="13_1vnmc"]
 [ext_resource type="Texture2D" uid="uid://cflv2uxmqr12o" path="res://assets/GUI/Dialogue/Boxes/box_right.png" id="13_a04ue"]
 [ext_resource type="Texture2D" uid="uid://dnej7mdxplg43" path="res://assets/GUI/Dialogue/Boxes/sedah_box_1_left-Sheet.png" id="15_1vnmc"]
+[ext_resource type="PackedScene" uid="uid://dr1ws1phikj6n" path="res://scenes/gui.tscn" id="15_ou52k"]
 [ext_resource type="Texture2D" uid="uid://dwuj3xn3bet1d" path="res://assets/GUI/Dialogue/Characters/sedah_right.png" id="16_chq3d"]
 [ext_resource type="Script" uid="uid://cx2i2oquelj0y" path="res://scenes/levels/boss_bricks.gd" id="19_pwklc"]
 [ext_resource type="Texture2D" uid="uid://kc7n7npu0sxx" path="res://assets/BossBricks2.png" id="21_ou52k"]
@@ -965,109 +961,6 @@ size = Vector2(0, 187)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n8g7f"]
 size = Vector2(32, 111)
 
-[sub_resource type="LabelSettings" id="LabelSettings_hcdyb"]
-font = ExtResource("7_i6tg6")
-
-[sub_resource type="Animation" id="Animation_xumcf"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../../CanvasLayer/GUI/FadeAway:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../../CanvasLayer/GUI/FadeAway:modulate:a")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0.0]
-}
-
-[sub_resource type="Animation" id="Animation_xncab"]
-resource_name = "dim"
-length = 0.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../../CanvasLayer/GUI/FadeAway:modulate:a")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 0.050765734),
-"update": 0,
-"values": [0.0, 0.3]
-}
-
-[sub_resource type="Animation" id="Animation_x5qxs"]
-resource_name = "fade_in"
-length = 3.0000000000000004
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../../CanvasLayer/GUI/FadeAway:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(1.6, 3),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_87wcp"]
-resource_name = "fade_away"
-length = 3.0000000000000004
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../../CanvasLayer/GUI/FadeAway:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(1.6, 3),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
-}
-
-[sub_resource type="Animation" id="Animation_f3p5f"]
-resource_name = "undim"
-length = 0.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../../CanvasLayer/GUI/FadeAway:modulate:a")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 0.050765734),
-"update": 0,
-"values": [0.3, 0.0]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_xumcf"]
-_data = {
-&"RESET": SubResource("Animation_xumcf"),
-&"dim": SubResource("Animation_xncab"),
-&"fade_in": SubResource("Animation_x5qxs"),
-&"fade_to_black": SubResource("Animation_87wcp"),
-&"undim": SubResource("Animation_f3p5f")
-}
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_chq3d"]
 atlas = ExtResource("12_r23pc")
 
@@ -1258,13 +1151,13 @@ line_spacing = -3.0
 font = ExtResource("7_i6tg6")
 font_color = Color(0, 0, 0, 1)
 
-[node name="level_boss" type="Node2D" unique_id=921324788 node_paths=PackedStringArray("door_node", "boss_node", "dialogue_node", "fade_away_player", "boss_fight_initial_position_node", "player")]
+[node name="level_boss" type="Node2D" unique_id=921324788 node_paths=PackedStringArray("door_node", "boss_node", "dialogue_node", "GUI", "boss_fight_initial_position_node", "player")]
 script = ExtResource("1_6mo7m")
 meteor_scene = ExtResource("2_0k0xf")
 door_node = NodePath("Door")
 boss_node = NodePath("Boss")
 dialogue_node = NodePath("CanvasLayer/Dialogue")
-fade_away_player = NodePath("CanvasLayer/GUI/FadeAway/AnimationPlayer")
+GUI = NodePath("CanvasLayer/GUI")
 boss_fight_initial_position_node = NodePath("boss_fight_inital_position")
 player = NodePath("Player")
 
@@ -1415,70 +1308,7 @@ shape = SubResource("RectangleShape2D_n8g7f")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1073480693]
 
-[node name="GUI" type="Control" parent="CanvasLayer" unique_id=290468508]
-layout_mode = 3
-anchors_preset = 0
-
-[node name="LeavesDisplay" type="Control" parent="CanvasLayer/GUI" unique_id=571592800]
-anchors_preset = 0
-offset_top = 24.0
-offset_right = 40.0
-offset_bottom = 64.0
-
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/GUI/LeavesDisplay" unique_id=885388766]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 8.0
-offset_right = 24.0
-offset_bottom = 24.0
-texture = ExtResource("6_7enqs")
-
-[node name="Label" type="Label" parent="CanvasLayer/GUI/LeavesDisplay" unique_id=206142700]
-layout_mode = 0
-offset_left = 32.0
-offset_top = 8.0
-offset_right = 88.0
-offset_bottom = 24.0
-text = "Leaves"
-label_settings = SubResource("LabelSettings_hcdyb")
-script = ExtResource("8_r23pc")
-
-[node name="HeartsDisplay" type="Control" parent="CanvasLayer/GUI" unique_id=227044080]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("9_a04ue")
-
-[node name="EmptyHearts" type="TextureRect" parent="CanvasLayer/GUI/HeartsDisplay" unique_id=68071570]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 8.0
-offset_right = 24.0
-offset_bottom = 24.0
-texture = ExtResource("10_1vnmc")
-expand_mode = 1
-stretch_mode = 1
-
-[node name="FullHearts" type="TextureRect" parent="CanvasLayer/GUI/HeartsDisplay" unique_id=2066573793]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 8.0
-offset_right = 24.0
-offset_bottom = 24.0
-texture = ExtResource("11_0k0xf")
-expand_mode = 1
-stretch_mode = 1
-
-[node name="FadeAway" type="ColorRect" parent="CanvasLayer/GUI" unique_id=911371625]
-modulate = Color(1, 1, 1, 0)
-layout_mode = 0
-offset_right = 192.0
-offset_bottom = 128.0
-color = Color(0, 0, 0, 1)
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/GUI/FadeAway" unique_id=1427581615]
-root_node = NodePath("../../../../Player/Camera2D")
-libraries/ = SubResource("AnimationLibrary_xumcf")
+[node name="GUI" parent="CanvasLayer" unique_id=1967645046 instance=ExtResource("15_ou52k")]
 
 [node name="Dialogue" type="Control" parent="CanvasLayer" unique_id=2081190431]
 layout_mode = 3

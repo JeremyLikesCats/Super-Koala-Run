@@ -14,7 +14,8 @@ var dialogue_box: AnimationPlayer
 var dialogue_label: Label
 var dialogue_character: AnimationPlayer
 
-@export var fade_away_player: AnimationPlayer
+@export var GUI: Control
+var fade_away_player: AnimationPlayer
 
 @export var boss_fight_initial_position_node: Node2D
 
@@ -37,6 +38,7 @@ func _ready() -> void:
 	dialogue_label = dialogue_node.get_node("Label")
 	MAP_WIDTH = $TileMapLayer.get_used_rect().size.x * 16
 	state = State.INITIAL
+	fade_away_player = GUI.get_node("FadeAway/AnimationPlayer")
 	door_node.get_node("Sprite").play("open")
 	show_dialogue()
 	show_dialogue_content(dialogues[dialogue_stage])

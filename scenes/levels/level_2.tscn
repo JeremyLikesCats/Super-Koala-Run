@@ -134,6 +134,123 @@ size = Vector2(16, 16)
 [sub_resource type="LabelSettings" id="LabelSettings_r88tb"]
 font = ExtResource("9_r88tb")
 
+[sub_resource type="Animation" id="Animation_xumcf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../CanvasLayer/GUI/FadeAway:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../CanvasLayer/GUI/FadeAway:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_ndlae"]
+resource_name = "die"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../CanvasLayer/GUI/FadeAway:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_xncab"]
+resource_name = "dim"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../CanvasLayer/GUI/FadeAway:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 0.050765734),
+"update": 0,
+"values": [0.0, 0.3]
+}
+
+[sub_resource type="Animation" id="Animation_x5qxs"]
+resource_name = "fade_in"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../CanvasLayer/GUI/FadeAway:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1.6, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_87wcp"]
+resource_name = "fade_away"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../CanvasLayer/GUI/FadeAway:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1.6, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_f3p5f"]
+resource_name = "undim"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../CanvasLayer/GUI/FadeAway:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 0.050765734),
+"update": 0,
+"values": [0.3, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ndlae"]
+_data = {
+&"RESET": SubResource("Animation_xumcf"),
+&"die": SubResource("Animation_ndlae"),
+&"dim": SubResource("Animation_xncab"),
+&"fade_in": SubResource("Animation_x5qxs"),
+&"fade_to_black": SubResource("Animation_87wcp"),
+&"undim": SubResource("Animation_f3p5f")
+}
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p4se4"]
 size = Vector2(16, 16)
 
@@ -167,9 +284,10 @@ texture = ExtResource("5_nt80m")
 position = Vector2(680, -48)
 shape = SubResource("RectangleShape2D_a1rft")
 
-[node name="Player" parent="." unique_id=1536402110 node_paths=PackedStringArray("beginning") instance=ExtResource("2_ra442")]
+[node name="Player" parent="." unique_id=1536402110 node_paths=PackedStringArray("beginning", "fade_away_animation_player") instance=ExtResource("2_ra442")]
 position = Vector2(40, 56)
 beginning = NodePath("../Beginning")
+fade_away_animation_player = NodePath("../CanvasLayer/GUI/FadeAway/AnimationPlayer")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1853719924]
 process_callback = 0
@@ -327,6 +445,17 @@ offset_bottom = 24.0
 texture = ExtResource("9_tv7cl")
 expand_mode = 1
 stretch_mode = 1
+
+[node name="FadeAway" type="ColorRect" parent="CanvasLayer/GUI" unique_id=484487121]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 192.0
+offset_bottom = 128.0
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/GUI/FadeAway" unique_id=395389986]
+root_node = NodePath("../../../../Player/Camera2D")
+libraries/ = SubResource("AnimationLibrary_ndlae")
 
 [node name="Lava" type="Node2D" parent="." unique_id=742264533]
 
