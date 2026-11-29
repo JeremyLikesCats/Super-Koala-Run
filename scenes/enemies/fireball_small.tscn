@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://cpqiq3lv6v4bx" path="res://scenes/enemies/fireball_small.gd" id="1_gf0ye"]
 [ext_resource type="Texture2D" uid="uid://dr5ydtmmyo6ve" path="res://assets/fireball.png" id="1_n7wjd"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_k73sm"]
-size = Vector2(32, 32)
+[sub_resource type="CircleShape2D" id="CircleShape2D_0q3xh"]
+radius = 11.0
 
 [node name="Fireball_small" type="Area2D" unique_id=490621134 groups=["Enemy"]]
 script = ExtResource("1_gf0ye")
@@ -13,4 +13,5 @@ script = ExtResource("1_gf0ye")
 texture = ExtResource("1_n7wjd")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=863295277]
-shape = SubResource("RectangleShape2D_k73sm")
+position = Vector2(0, -3)
+shape = SubResource("CircleShape2D_0q3xh")

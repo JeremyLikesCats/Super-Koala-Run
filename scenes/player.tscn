@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://rxgtodip5eyo"]
 
 [ext_resource type="Script" uid="uid://c3skc5otff38y" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="PackedScene" uid="uid://buccvjicth8ry" path="res://scenes/death_screen.tscn" id="2_fjrip"]
 [ext_resource type="Script" uid="uid://chicamcjl05as" path="res://scripts/health_component.gd" id="2_qhqgy"]
 [ext_resource type="Script" uid="uid://y4ok8jm7gyhb" path="res://scripts/leaf_component.gd" id="3_dqkch"]
 [ext_resource type="Texture2D" uid="uid://d04us83fd4w31" path="res://assets/koala-Sheet.png" id="4_dqkch"]
@@ -95,6 +96,7 @@ animations = [{
 script = ExtResource("1_g2els")
 health = NodePath("Health")
 leaves = NodePath("Leaves")
+death_screen = ExtResource("2_fjrip")
 
 [node name="Health" type="Node" parent="." unique_id=1094424130]
 script = ExtResource("2_qhqgy")

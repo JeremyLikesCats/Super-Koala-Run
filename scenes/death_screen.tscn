@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://buccvjicth8ry"]
+
+[ext_resource type="Script" uid="uid://djlc0b7ksd5gj" path="res://scenes/respawn.gd" id="1_uyutr"]
+
+[node name="DeathScreen" type="Control" unique_id=1797477098]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="." unique_id=53920761]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 72.0
+offset_right = 134.0
+offset_bottom = 103.0
+text = "Respawn"
+script = ExtResource("1_uyutr")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

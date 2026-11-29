@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://0hqcfvd3o11j" path="res://scenes/lava.tscn" id="6_ftfob"]
 [ext_resource type="Script" uid="uid://41rpcib6gkh6" path="res://scripts/flag.gd" id="8_pimnq"]
 [ext_resource type="PackedScene" uid="uid://c1n6ongkf3e" path="res://scenes/levels/level_boss.tscn" id="9_pimnq"]
+[ext_resource type="PackedScene" uid="uid://cswkxr8qt6uu8" path="res://scenes/enemies/snake.tscn" id="10_2bnyt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ftfob"]
 texture = ExtResource("1_0ljxa")
@@ -230,5 +231,10 @@ player = NodePath("../Player")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Flag" unique_id=1167198771]
 position = Vector2(8, 0)
 shape = SubResource("RectangleShape2D_n6eey")
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1254332091]
+
+[node name="Snake" parent="Enemies" unique_id=625917393 instance=ExtResource("10_2bnyt")]
+position = Vector2(472, -40)
 
 [connection signal="body_entered" from="Flag" to="Flag" method="_on_body_entered"]

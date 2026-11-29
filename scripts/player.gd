@@ -51,6 +51,9 @@ var hit_by_fireball = false
 @export var GUI: Control
 var fade_away_player: AnimationPlayer
 
+# Link with death screen
+@export var death_screen: PackedScene
+
 func _ready() -> void:
 	load_data_from_globals()
 	health.died.connect(die)
@@ -251,3 +254,5 @@ func die():
 	fade_away_player.play("die")
 	velocity.x = 0
 	self.velocity.y = DIE_ANIM_INITIAL_VELOCITY
+	await fade_away_player.animation_finished
+	get_tree().change_scene_to_packed(death_screen)
