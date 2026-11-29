@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://41rpcib6gkh6" path="res://scripts/flag.gd" id="11_excbq"]
 [ext_resource type="PackedScene" uid="uid://ccusx2p150o77" path="res://scenes/levels/level_2.tscn" id="12_iav0o"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_excbq"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s8va5"]
 texture = ExtResource("1_ksju7")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
@@ -88,7 +88,7 @@ texture = ExtResource("1_ksju7")
 
 [sub_resource type="TileSet" id="TileSet_k73sm"]
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_excbq")
+sources/0 = SubResource("TileSetAtlasSource_s8va5")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x42e6"]
 size = Vector2(16, 16)
@@ -250,10 +250,11 @@ position = Vector2(824, 56)
 
 [node name="GUI" parent="CanvasLayer" unique_id=1967645046 instance=ExtResource("6_s8va5")]
 
-[node name="Flag" type="Area2D" parent="." unique_id=281466559]
+[node name="Flag" type="Area2D" parent="." unique_id=281466559 node_paths=PackedStringArray("player")]
 position = Vector2(792, 72)
 script = ExtResource("11_excbq")
 next_scene = ExtResource("12_iav0o")
+player = NodePath("../Player")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Flag" unique_id=2007418235]
 shape = SubResource("RectangleShape2D_k73sm")

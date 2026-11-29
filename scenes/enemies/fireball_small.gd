@@ -1,6 +1,6 @@
 extends Area2D
 
-@export var knockback = Vector2(0, -400)
+@export var knockback = Vector2(0, -300)
 @export var damage = 1
 @export var velocity = -200
 @export var max_height_above_generator = -512

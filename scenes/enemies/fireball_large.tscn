@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://ycryq0fxqx3f"]
+
+[ext_resource type="Script" uid="uid://cpqiq3lv6v4bx" path="res://scenes/enemies/fireball_small.gd" id="1_0q3xh"]
+[ext_resource type="Texture2D" uid="uid://cd1bvbfvxdfdy" path="res://assets/large_fireball.png" id="2_0q3xh"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ugcn1"]
+radius = 26.0
+height = 54.0
+
+[node name="Fireball_large" type="Area2D" unique_id=490621134 groups=["Enemy"]]
+script = ExtResource("1_0q3xh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1818037450]
+texture = ExtResource("2_0q3xh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=863295277]
+position = Vector2(2, -5)
+shape = SubResource("CapsuleShape2D_ugcn1")

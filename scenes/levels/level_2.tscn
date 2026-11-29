@@ -8,9 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://dqvf3n6v11lmh" path="res://assets/Cloud.png" id="5_nt80m"]
 [ext_resource type="Texture2D" uid="uid://n5dstmn4seg" path="res://assets/Cloud-revealed.png" id="6_brxtv"]
 [ext_resource type="PackedScene" uid="uid://dr1ws1phikj6n" path="res://scenes/gui.tscn" id="8_nt80m"]
+[ext_resource type="PackedScene" uid="uid://dxnqr54js8omj" path="res://scenes/levels/level_3.tscn" id="11_nt80m"]
 [ext_resource type="PackedScene" uid="uid://0hqcfvd3o11j" path="res://scenes/lava.tscn" id="13_tv7cl"]
 [ext_resource type="Script" uid="uid://41rpcib6gkh6" path="res://scripts/flag.gd" id="15_ndlae"]
-[ext_resource type="PackedScene" uid="uid://c1n6ongkf3e" path="res://scenes/levels/level_boss.tscn" id="16_v8d84"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gw1l3"]
 texture = ExtResource("1_g2h2n")
@@ -313,7 +313,7 @@ position = Vector2(40, 56)
 [node name="Flag" type="Area2D" parent="." unique_id=921067407 node_paths=PackedStringArray("player")]
 position = Vector2(1448, -24)
 script = ExtResource("15_ndlae")
-next_scene = ExtResource("16_v8d84")
+next_scene = ExtResource("11_nt80m")
 player = NodePath("../Player")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Flag" unique_id=2128656181]
