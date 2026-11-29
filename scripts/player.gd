@@ -47,11 +47,13 @@ var can_move = true
 var died = false
 
 # Link with GUI
-@export var fade_away_animation_player: AnimationPlayer
+@export var GUI: Control
+var fade_away_player: AnimationPlayer
 
 func _ready() -> void:
 	load_data_from_globals()
 	health.died.connect(die)
+	fade_away_player = GUI.get_node("FadeAway/AnimationPlayer")
 
 func _physics_process(delta: float) -> void:
 	if not knocked_back and can_move:
@@ -230,12 +232,15 @@ func _on_area_entered(area: Area2D):
 	
 func die():
 	died = true
+	can_move = false
+	
 	$CollisionShape2D.queue_free() 
 	$Area2D.queue_free()
-	can_move = false
+	
 	$AnimatedSprite2D.play("fall")
 	$Camera2D.top_level = true
 	$Camera2D.position.x = position.x
 	$Camera2D.position.y = position.y
-	fade_away_animation_player.play("die")
+	fade_away_player.play("die")
+	velocity.x = 0
 	self.velocity.y = DIE_ANIM_INITIAL_VELOCITY

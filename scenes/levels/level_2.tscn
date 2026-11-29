@@ -4,15 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://rxgtodip5eyo" path="res://scenes/player.tscn" id="2_ra442"]
 [ext_resource type="PackedScene" uid="uid://6p4f8rkmd7c3" path="res://scenes/enemies/spiked_turtle.tscn" id="3_fiq81"]
 [ext_resource type="PackedScene" uid="uid://cswkxr8qt6uu8" path="res://scenes/enemies/snake.tscn" id="4_l37oo"]
-[ext_resource type="Texture2D" uid="uid://njchxfmsrtux" path="res://assets/Collectibles/Leaf.png" id="5_3p04p"]
 [ext_resource type="Script" uid="uid://vm68xn00y6po" path="res://scripts/cloud.gd" id="5_brxtv"]
 [ext_resource type="Texture2D" uid="uid://dqvf3n6v11lmh" path="res://assets/Cloud.png" id="5_nt80m"]
 [ext_resource type="Texture2D" uid="uid://n5dstmn4seg" path="res://assets/Cloud-revealed.png" id="6_brxtv"]
-[ext_resource type="Script" uid="uid://n31fst6x6oqi" path="res://scripts/LeavesDisplayLabel.gd" id="6_qsp8v"]
-[ext_resource type="Script" uid="uid://bgfqy6744ovgh" path="res://scripts/hearts_display.gd" id="7_nt80m"]
-[ext_resource type="Texture2D" uid="uid://cjq4vd54aiy6m" path="res://assets/GUI/empty_heart.png" id="8_brxtv"]
-[ext_resource type="FontFile" uid="uid://cv6v8r6wsq8ii" path="res://fonts/monogram-extended.ttf" id="9_r88tb"]
-[ext_resource type="Texture2D" uid="uid://s4apyoxunkcn" path="res://assets/GUI/Heart.png" id="9_tv7cl"]
+[ext_resource type="PackedScene" uid="uid://dr1ws1phikj6n" path="res://scenes/gui.tscn" id="8_nt80m"]
 [ext_resource type="PackedScene" uid="uid://0hqcfvd3o11j" path="res://scenes/lava.tscn" id="13_tv7cl"]
 [ext_resource type="Script" uid="uid://41rpcib6gkh6" path="res://scripts/flag.gd" id="15_ndlae"]
 [ext_resource type="PackedScene" uid="uid://c1n6ongkf3e" path="res://scenes/levels/level_boss.tscn" id="16_v8d84"]
@@ -131,126 +126,6 @@ size = Vector2(8, 16)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r88tb"]
 size = Vector2(16, 16)
 
-[sub_resource type="LabelSettings" id="LabelSettings_r88tb"]
-font = ExtResource("9_r88tb")
-
-[sub_resource type="Animation" id="Animation_xumcf"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../../CanvasLayer/GUI/FadeAway:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../../CanvasLayer/GUI/FadeAway:modulate:a")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0.0]
-}
-
-[sub_resource type="Animation" id="Animation_ndlae"]
-resource_name = "die"
-length = 2.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../../CanvasLayer/GUI/FadeAway:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(1, 2),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
-}
-
-[sub_resource type="Animation" id="Animation_xncab"]
-resource_name = "dim"
-length = 0.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../../CanvasLayer/GUI/FadeAway:modulate:a")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 0.050765734),
-"update": 0,
-"values": [0.0, 0.3]
-}
-
-[sub_resource type="Animation" id="Animation_x5qxs"]
-resource_name = "fade_in"
-length = 3.0000000000000004
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../../CanvasLayer/GUI/FadeAway:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(1.6, 3),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_87wcp"]
-resource_name = "fade_away"
-length = 3.0000000000000004
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../../CanvasLayer/GUI/FadeAway:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(1.6, 3),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
-}
-
-[sub_resource type="Animation" id="Animation_f3p5f"]
-resource_name = "undim"
-length = 0.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../../CanvasLayer/GUI/FadeAway:modulate:a")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 0.050765734),
-"update": 0,
-"values": [0.3, 0.0]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_ndlae"]
-_data = {
-&"RESET": SubResource("Animation_xumcf"),
-&"die": SubResource("Animation_ndlae"),
-&"dim": SubResource("Animation_xncab"),
-&"fade_in": SubResource("Animation_x5qxs"),
-&"fade_to_black": SubResource("Animation_87wcp"),
-&"undim": SubResource("Animation_f3p5f")
-}
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p4se4"]
 size = Vector2(16, 16)
 
@@ -284,10 +159,10 @@ texture = ExtResource("5_nt80m")
 position = Vector2(680, -48)
 shape = SubResource("RectangleShape2D_a1rft")
 
-[node name="Player" parent="." unique_id=1536402110 node_paths=PackedStringArray("beginning", "fade_away_animation_player") instance=ExtResource("2_ra442")]
+[node name="Player" parent="." unique_id=1536402110 node_paths=PackedStringArray("beginning", "GUI") instance=ExtResource("2_ra442")]
 position = Vector2(40, 56)
 beginning = NodePath("../Beginning")
-fade_away_animation_player = NodePath("../CanvasLayer/GUI/FadeAway/AnimationPlayer")
+GUI = NodePath("../CanvasLayer/GUI")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1853719924]
 process_callback = 0
@@ -392,70 +267,7 @@ position = Vector2(1208, -56)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=325580040]
 
-[node name="GUI" type="Control" parent="CanvasLayer" unique_id=499974716]
-layout_mode = 3
-anchors_preset = 0
-
-[node name="LeavesDisplay" type="Control" parent="CanvasLayer/GUI" unique_id=832436343]
-anchors_preset = 0
-offset_top = 24.0
-offset_right = 40.0
-offset_bottom = 64.0
-
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/GUI/LeavesDisplay" unique_id=1527660432]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 8.0
-offset_right = 24.0
-offset_bottom = 24.0
-texture = ExtResource("5_3p04p")
-
-[node name="Label" type="Label" parent="CanvasLayer/GUI/LeavesDisplay" unique_id=1455997226]
-layout_mode = 0
-offset_left = 32.0
-offset_top = 8.0
-offset_right = 88.0
-offset_bottom = 24.0
-text = "Leaves"
-label_settings = SubResource("LabelSettings_r88tb")
-script = ExtResource("6_qsp8v")
-
-[node name="HeartsDisplay" type="Control" parent="CanvasLayer/GUI" unique_id=455064504]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("7_nt80m")
-
-[node name="EmptyHearts" type="TextureRect" parent="CanvasLayer/GUI/HeartsDisplay" unique_id=1356860158]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 8.0
-offset_right = 24.0
-offset_bottom = 24.0
-texture = ExtResource("8_brxtv")
-expand_mode = 1
-stretch_mode = 1
-
-[node name="FullHearts" type="TextureRect" parent="CanvasLayer/GUI/HeartsDisplay" unique_id=184144991]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 8.0
-offset_right = 24.0
-offset_bottom = 24.0
-texture = ExtResource("9_tv7cl")
-expand_mode = 1
-stretch_mode = 1
-
-[node name="FadeAway" type="ColorRect" parent="CanvasLayer/GUI" unique_id=484487121]
-modulate = Color(1, 1, 1, 0)
-layout_mode = 0
-offset_right = 192.0
-offset_bottom = 128.0
-color = Color(0, 0, 0, 1)
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/GUI/FadeAway" unique_id=395389986]
-root_node = NodePath("../../../../Player/Camera2D")
-libraries/ = SubResource("AnimationLibrary_ndlae")
+[node name="GUI" parent="CanvasLayer" unique_id=1967645046 instance=ExtResource("8_nt80m")]
 
 [node name="Lava" type="Node2D" parent="." unique_id=742264533]
 

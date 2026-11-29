@@ -3,14 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://rxgtodip5eyo" path="res://scenes/player.tscn" id="1_6iamk"]
 [ext_resource type="Texture2D" uid="uid://chartvif52rmd" path="res://assets/Tileset.png" id="1_ksju7"]
 [ext_resource type="PackedScene" uid="uid://cswkxr8qt6uu8" path="res://scenes/enemies/snake.tscn" id="3_nsrm0"]
-[ext_resource type="Texture2D" uid="uid://njchxfmsrtux" path="res://assets/Collectibles/Leaf.png" id="3_sk5k4"]
-[ext_resource type="Script" uid="uid://n31fst6x6oqi" path="res://scripts/LeavesDisplayLabel.gd" id="4_oc4kc"]
 [ext_resource type="PackedScene" uid="uid://0hqcfvd3o11j" path="res://scenes/lava.tscn" id="4_x42e6"]
 [ext_resource type="PackedScene" uid="uid://b7sl0vfiadw3f" path="res://scenes/collectibles/leaf.tscn" id="5_6761a"]
-[ext_resource type="FontFile" uid="uid://d7qdxikbd2ia" path="res://fonts/m5x7.ttf" id="7_dnkej"]
-[ext_resource type="Script" uid="uid://bgfqy6744ovgh" path="res://scripts/hearts_display.gd" id="8_qxy0u"]
-[ext_resource type="Texture2D" uid="uid://cjq4vd54aiy6m" path="res://assets/GUI/empty_heart.png" id="9_excbq"]
-[ext_resource type="Texture2D" uid="uid://s4apyoxunkcn" path="res://assets/GUI/Heart.png" id="10_iav0o"]
+[ext_resource type="PackedScene" uid="uid://dr1ws1phikj6n" path="res://scenes/gui.tscn" id="6_s8va5"]
 [ext_resource type="Script" uid="uid://41rpcib6gkh6" path="res://scripts/flag.gd" id="11_excbq"]
 [ext_resource type="PackedScene" uid="uid://ccusx2p150o77" path="res://scenes/levels/level_2.tscn" id="12_iav0o"]
 
@@ -98,109 +93,6 @@ sources/0 = SubResource("TileSetAtlasSource_excbq")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x42e6"]
 size = Vector2(16, 16)
 
-[sub_resource type="LabelSettings" id="LabelSettings_k73sm"]
-font = ExtResource("7_dnkej")
-
-[sub_resource type="Animation" id="Animation_xumcf"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../../CanvasLayer/GUI/FadeAway:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../../CanvasLayer/GUI/FadeAway:modulate:a")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0.0]
-}
-
-[sub_resource type="Animation" id="Animation_xncab"]
-resource_name = "dim"
-length = 0.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../../CanvasLayer/GUI/FadeAway:modulate:a")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 0.050765734),
-"update": 0,
-"values": [0.0, 0.3]
-}
-
-[sub_resource type="Animation" id="Animation_x5qxs"]
-resource_name = "fade_in"
-length = 3.0000000000000004
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../../CanvasLayer/GUI/FadeAway:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(1.6, 3),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_87wcp"]
-resource_name = "fade_away"
-length = 3.0000000000000004
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../../CanvasLayer/GUI/FadeAway:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(1.6, 3),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
-}
-
-[sub_resource type="Animation" id="Animation_f3p5f"]
-resource_name = "undim"
-length = 0.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../../CanvasLayer/GUI/FadeAway:modulate:a")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 0.050765734),
-"update": 0,
-"values": [0.3, 0.0]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_dnkej"]
-_data = {
-&"RESET": SubResource("Animation_xumcf"),
-&"dim": SubResource("Animation_xncab"),
-&"fade_in": SubResource("Animation_x5qxs"),
-&"fade_to_black": SubResource("Animation_87wcp"),
-&"undim": SubResource("Animation_f3p5f")
-}
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k73sm"]
 size = Vector2(16, 16)
 
@@ -210,10 +102,10 @@ size = Vector2(16, 16)
 tile_map_data = PackedByteArray("AAAAAAcAAAABAAAAAAABAAcAAAABAAAAAAACAAcAAAABAAAAAAADAAcAAAABAAAAAAAEAAcAAAABAAAAAAAFAAcAAAABAAAAAAAGAAcAAAABAAAAAAAHAAcAAAABAAAAAAAIAAcAAAABAAAAAAAJAAcAAAABAAAAAAAKAAcAAAABAAAAAAALAAcAAAACAAAAAAALAAgAAAACAAEAAAALAAkAAAACAAEAAAALAAoAAAACAAEAAAALAAsAAAACAAEAAAALAAwAAAACAAEAAAALAA0AAAACAAEAAAAKAAgAAAABAAEAAAAJAAgAAAABAAEAAAAIAAgAAAABAAEAAAAHAAgAAAABAAEAAAAGAAgAAAABAAEAAAAFAAgAAAABAAEAAAAEAAgAAAABAAEAAAADAAgAAAABAAEAAAACAAgAAAABAAEAAAABAAgAAAABAAEAAAAAAAgAAAABAAEAAAAAAAkAAAABAAEAAAAAAAoAAAABAAEAAAAAAAsAAAABAAEAAAABAAsAAAAFAAIAAAACAAoAAAAFAAIAAAACAAkAAAABAAEAAAABAAkAAAABAAEAAAABAAoAAAABAAEAAAABAAwAAAAFAAIAAAACAAwAAAAFAAIAAAACAAsAAAAFAAIAAAADAAoAAAAGAAIAAAADAAwAAAAFAAIAAAAEAAwAAAAGAAIAAAAEAAsAAAAGAAIAAAAEAAoAAAAHAAIAAAADAAsAAAAGAAIAAAAFAAwAAAAGAAIAAAAFAAsAAAAGAAIAAAAGAAsAAAAGAAIAAAAGAAoAAAAHAAIAAAAHAAsAAAAGAAIAAAAFAAoAAAAHAAIAAAAHAAoAAAAHAAIAAAAHAAkAAAAHAAIAAAAGAAkAAAAHAAIAAAAFAAkAAAAHAAIAAAAEAAkAAAAHAAIAAAADAAkAAAAHAAIAAAAIAAkAAAAHAAIAAAAJAAkAAAAHAAIAAAAJAAoAAAAHAAIAAAAJAAsAAAAHAAIAAAAKAAkAAAAHAAIAAAAKAAoAAAAHAAIAAAAKAAsAAAAHAAIAAAAKAAwAAAAHAAIAAAAKAA0AAAAHAAIAAAAJAA0AAAAHAAIAAAAIAA0AAAAFAAIAAAAIAAwAAAAFAAIAAAAIAAsAAAAHAAIAAAAIAAoAAAAHAAIAAAAJAAwAAAAFAAIAAAAHAAwAAAAFAAIAAAAGAAwAAAAFAAIAAAAGAA0AAAAFAAIAAAAFAA0AAAAFAAIAAAAEAA0AAAAFAAIAAAAAAAwAAAAFAAIAAAAAAA0AAAAFAAIAAAABAA0AAAAFAAIAAAACAA0AAAAFAAIAAAADAA0AAAAFAAIAAAAHAA0AAAAFAAIAAAAMAAwAAAAAAAUAAAANAAwAAAAAAAUAAAAOAAwAAAAAAAUAAAAMAAsAAAAAAAUAAAANAAsAAAAAAAUAAAAOAAsAAAAAAAUAAAAMAA0AAAAAAAUAAAANAA0AAAAAAAUAAAAOAA0AAAAAAAUAAAAAAAYAAAABAAMAAAABAAYAAAAAAAMAAAACAAYAAAAAAAMAAAADAAYAAAAAAAMAAAAEAAYAAAAAAAMAAAAFAAYAAAAAAAMAAAAGAAYAAAAAAAMAAAAHAAYAAAAAAAMAAAAIAAYAAAAAAAMAAAAJAAYAAAAAAAMAAAAKAAYAAAAAAAMAAAALAAYAAAABAAMAAAAPAAUAAAAAAAAAAAAPAAYAAAAAAAEAAAAPAAcAAAAAAAEAAAAPAAgAAAAAAAEAAAAPAAkAAAAAAAEAAAAPAAoAAAAAAAEAAAAPAAsAAAAAAAEAAAAPAAwAAAAAAAEAAAAPAA0AAAAAAAEAAAAQAAUAAAABAAAAAAARAAUAAAABAAAAAAASAAUAAAABAAAAAAASAAYAAAABAAEAAAASAAcAAAABAAEAAAASAAgAAAABAAEAAAASAAkAAAABAAEAAAASAAoAAAABAAEAAAASAAsAAAABAAEAAAASAAwAAAABAAEAAAASAA0AAAABAAEAAAAQAA0AAAABAAEAAAARAA0AAAABAAEAAAAQAAcAAAABAAEAAAAQAAYAAAABAAEAAAARAAYAAAABAAEAAAARAAcAAAABAAEAAAARAAgAAAABAAEAAAAQAAgAAAABAAEAAAAQAAkAAAABAAEAAAAQAAoAAAABAAEAAAAQAAsAAAABAAEAAAAQAAwAAAABAAEAAAARAAwAAAABAAEAAAARAAsAAAABAAEAAAARAAoAAAABAAEAAAARAAkAAAABAAEAAAATAAsAAAACAAEAAAAUAAsAAAAAAAUAAAAVAAsAAAAAAAUAAAATAAwAAAACAAEAAAAUAAwAAAAAAAUAAAAVAAwAAAAAAAUAAAAUAA0AAAAAAAUAAAATAA0AAAACAAEAAAAVAA0AAAAAAAUAAAATAAUAAAACAAAAAAATAAYAAAACAAEAAAATAAcAAAACAAEAAAATAAgAAAACAAEAAAATAAkAAAACAAEAAAATAAoAAAACAAEAAAAPAAQAAAABAAMAAAATAAQAAAABAAMAAAAMAAgAAAAAAAQAAAANAAgAAAAAAAQAAAAOAAgAAAAAAAQAAAAMAAkAAAAAAAUAAAAMAAoAAAAAAAUAAAANAAoAAAAAAAUAAAANAAkAAAAAAAUAAAAOAAkAAAAAAAUAAAAOAAoAAAAAAAUAAAAUAAYAAAAAAAQAAAAUAAcAAAAAAAUAAAAUAAgAAAAAAAUAAAAUAAkAAAAAAAUAAAAUAAoAAAAAAAUAAAAVAAoAAAAAAAUAAAAVAAkAAAAAAAUAAAAVAAgAAAAAAAUAAAAVAAcAAAAAAAUAAAAVAAYAAAAAAAQAAAAWAAYAAAAAAAQAAAAWAAcAAAAAAAUAAAAWAAgAAAAAAAUAAAAWAAkAAAAAAAUAAAAWAAoAAAAAAAUAAAAWAAsAAAAAAAUAAAAWAAwAAAAAAAUAAAAWAA0AAAAAAAUAAAAXAAQAAAAAAAAAAAAXAAMAAAABAAMAAAAXAAUAAAAAAAEAAAAXAAYAAAAAAAEAAAAXAAcAAAAAAAEAAAAXAAgAAAAAAAEAAAAXAAkAAAAAAAEAAAAXAAoAAAAAAAEAAAAXAAsAAAAAAAEAAAAXAAwAAAAAAAEAAAAXAA0AAAAAAAEAAAAYAAUAAAABAAEAAAAZAAUAAAABAAEAAAAYAAQAAAABAAAAAAAZAAQAAAABAAAAAAAaAAQAAAABAAAAAAAbAAQAAAABAAAAAAAcAAQAAAABAAAAAAAYAAMAAAAAAAMAAAAZAAMAAAAAAAMAAAAaAAMAAAAAAAMAAAAbAAMAAAAAAAMAAAAcAAMAAAABAAMAAAAdAAQAAAABAAAAAAAeAAQAAAACAAAAAAAeAAUAAAACAAEAAAAeAAYAAAACAAEAAAAfAAcAAAABAAAAAAAgAAcAAAABAAAAAAAhAAcAAAABAAAAAAAiAAcAAAACAAAAAAAeAAcAAAAGAAEAAAAYAAYAAAABAAEAAAAYAAcAAAABAAEAAAAYAAgAAAABAAEAAAAYAAkAAAABAAEAAAAYAAoAAAABAAEAAAAYAAsAAAABAAEAAAAYAAwAAAABAAEAAAAYAA0AAAABAAEAAAAZAAYAAAABAAEAAAAZAAcAAAABAAEAAAAZAAgAAAABAAEAAAAZAAkAAAABAAEAAAAZAAoAAAABAAEAAAAZAAsAAAABAAEAAAAZAAwAAAABAAEAAAAZAA0AAAABAAEAAAAaAAUAAAABAAEAAAAaAAYAAAABAAEAAAAaAAcAAAABAAEAAAAaAAgAAAABAAEAAAAaAAkAAAABAAEAAAAaAAoAAAABAAEAAAAaAAsAAAABAAEAAAAaAAwAAAABAAEAAAAaAA0AAAABAAEAAAAbAAUAAAABAAEAAAAbAAYAAAABAAEAAAAbAAcAAAABAAEAAAAbAAgAAAABAAEAAAAbAAkAAAABAAEAAAAbAAoAAAABAAEAAAAbAAsAAAABAAEAAAAbAAwAAAABAAEAAAAbAA0AAAABAAEAAAAcAAUAAAABAAEAAAAcAAYAAAABAAEAAAAcAAcAAAABAAEAAAAcAAgAAAABAAEAAAAcAAkAAAABAAEAAAAcAAoAAAABAAEAAAAcAAsAAAABAAEAAAAcAAwAAAABAAEAAAAcAA0AAAABAAEAAAAdAAUAAAABAAEAAAAdAAYAAAABAAEAAAAdAAcAAAABAAEAAAAdAAgAAAABAAEAAAAdAAkAAAABAAEAAAAdAAoAAAABAAEAAAAdAAsAAAABAAEAAAAdAAwAAAABAAEAAAAdAA0AAAABAAEAAAAeAAgAAAABAAEAAAAeAAkAAAABAAEAAAAeAAoAAAABAAEAAAAeAAsAAAABAAEAAAAeAAwAAAABAAEAAAAeAA0AAAABAAEAAAAfAAgAAAABAAEAAAAfAAkAAAABAAEAAAAfAAoAAAABAAEAAAAfAAsAAAABAAEAAAAfAAwAAAABAAEAAAAfAA0AAAABAAEAAAAgAAgAAAABAAEAAAAgAAkAAAABAAEAAAAgAAoAAAABAAEAAAAgAAsAAAABAAEAAAAgAAwAAAABAAEAAAAgAA0AAAABAAEAAAAhAAgAAAABAAEAAAAhAAkAAAABAAEAAAAhAAoAAAABAAEAAAAhAAsAAAABAAEAAAAhAAwAAAABAAEAAAAhAA0AAAABAAEAAAAiAAgAAAACAAEAAAAiAAkAAAACAAEAAAAiAAoAAAACAAEAAAAiAAsAAAACAAEAAAAiAAwAAAACAAEAAAAiAA0AAAACAAEAAAAiAAYAAAABAAMAAAAjAAkAAAAAAAQAAAAkAAkAAAAAAAQAAAAlAAkAAAAAAAQAAAAmAAkAAAAAAAQAAAAjAAoAAAAAAAUAAAAjAAsAAAAAAAUAAAAjAAwAAAAAAAUAAAAjAA0AAAAAAAUAAAAkAAoAAAAAAAUAAAAkAAsAAAAAAAUAAAAkAAwAAAAAAAUAAAAkAA0AAAAAAAUAAAAlAAoAAAAAAAUAAAAlAAsAAAAAAAUAAAAlAAwAAAAAAAUAAAAlAA0AAAAAAAUAAAAmAAoAAAAAAAUAAAAmAAsAAAAAAAUAAAAmAAwAAAAAAAUAAAAmAA0AAAAAAAUAAAAnAAkAAAAAAAAAAAAnAAoAAAAAAAEAAAAnAAsAAAAAAAEAAAAnAAwAAAAAAAEAAAAnAA0AAAAAAAEAAAAoAAkAAAABAAAAAAApAAkAAAABAAAAAAAqAAkAAAABAAAAAAArAAkAAAABAAAAAAAoAAgAAAAAAAMAAAApAAgAAAAAAAMAAAAqAAgAAAAAAAMAAAArAAgAAAAAAAMAAAAnAAgAAAABAAMAAAAsAAgAAAABAAMAAAAsAAoAAAACAAEAAAAsAAsAAAACAAEAAAAsAAwAAAACAAEAAAAsAA0AAAACAAEAAAAsAAkAAAACAAAAAAAoAAoAAAABAAEAAAAoAAsAAAABAAEAAAAoAAwAAAABAAEAAAAoAA0AAAABAAEAAAApAAoAAAABAAEAAAApAAsAAAABAAEAAAApAAwAAAABAAEAAAApAA0AAAABAAEAAAAqAAoAAAABAAEAAAAqAAsAAAABAAEAAAAqAAwAAAABAAEAAAAqAA0AAAABAAEAAAArAAoAAAABAAEAAAArAAsAAAABAAEAAAArAAwAAAABAAEAAAArAA0AAAABAAEAAAAvAAYAAAAAAAEAAAAvAAcAAAAAAAEAAAAvAAgAAAAAAAEAAAAvAAkAAAAAAAEAAAAvAAoAAAAAAAEAAAAvAAsAAAAAAAEAAAAvAAwAAAAAAAEAAAAvAA0AAAAAAAEAAAAvAAUAAAAAAAAAAAAwAAUAAAABAAAAAAAxAAUAAAABAAAAAAAyAAUAAAABAAAAAAAzAAUAAAACAAAAAAAzAAYAAAACAAEAAAAzAAcAAAACAAEAAAAzAAgAAAACAAEAAAAzAAkAAAACAAEAAAAzAAoAAAACAAEAAAAzAAsAAAACAAEAAAAzAAwAAAACAAEAAAAzAA0AAAACAAEAAAAwAAYAAAABAAEAAAAwAAcAAAABAAEAAAAwAAgAAAABAAEAAAAwAAkAAAABAAEAAAAwAAoAAAABAAEAAAAwAAsAAAABAAEAAAAwAAwAAAABAAEAAAAwAA0AAAABAAEAAAAxAAYAAAABAAEAAAAxAAcAAAABAAEAAAAxAAgAAAABAAEAAAAxAAkAAAABAAEAAAAxAAoAAAABAAEAAAAxAAsAAAABAAEAAAAxAAwAAAABAAEAAAAxAA0AAAABAAEAAAAyAAYAAAABAAEAAAAyAAcAAAABAAEAAAAyAAgAAAABAAEAAAAyAAkAAAABAAEAAAAyAAoAAAABAAEAAAAyAAsAAAABAAEAAAAyAAwAAAABAAEAAAAyAA0AAAABAAEAAAAxAAQAAAAAAAcAAAAtAAkAAAAAAAQAAAAuAAkAAAAAAAQAAAAtAAoAAAAAAAUAAAAuAAoAAAAAAAUAAAAuAAsAAAAAAAUAAAAuAAwAAAAAAAUAAAAtAAsAAAAAAAUAAAAtAAwAAAAAAAUAAAAtAA0AAAAAAAUAAAAuAA0AAAAAAAUAAAAMAAcAAAAAAAYAAAANAAYAAAAAAAYAAAAOAAcAAAAAAAYAAAAjAAgAAAAAAAYAAAAkAAgAAAAAAAYAAAAlAAgAAAAAAAYAAAAuAAcAAAAAAAYAAAAuAAgAAAAAAAYAAAA=")
 tile_set = SubResource("TileSet_k73sm")
 
-[node name="Player" parent="." unique_id=1536402110 node_paths=PackedStringArray("beginning", "fade_away_animation_player") instance=ExtResource("1_6iamk")]
+[node name="Player" parent="." unique_id=1536402110 node_paths=PackedStringArray("beginning", "GUI") instance=ExtResource("1_6iamk")]
 position = Vector2(40, 104)
 beginning = NodePath("../Beginning")
-fade_away_animation_player = NodePath("../CanvasLayer/GUI/FadeAway/AnimationPlayer")
+GUI = NodePath("../CanvasLayer/GUI")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=900290926]
 process_callback = 0
@@ -352,70 +244,7 @@ position = Vector2(824, 56)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1432157112]
 
-[node name="GUI" type="Control" parent="CanvasLayer" unique_id=1875672250]
-layout_mode = 3
-anchors_preset = 0
-
-[node name="LeavesDisplay" type="Control" parent="CanvasLayer/GUI" unique_id=1209809931]
-anchors_preset = 0
-offset_top = 24.0
-offset_right = 40.0
-offset_bottom = 64.0
-
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/GUI/LeavesDisplay" unique_id=115223026]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 8.0
-offset_right = 24.0
-offset_bottom = 24.0
-texture = ExtResource("3_sk5k4")
-
-[node name="Label" type="Label" parent="CanvasLayer/GUI/LeavesDisplay" unique_id=2093333151]
-layout_mode = 0
-offset_left = 32.0
-offset_top = 8.0
-offset_right = 88.0
-offset_bottom = 24.0
-text = "Leaves"
-label_settings = SubResource("LabelSettings_k73sm")
-script = ExtResource("4_oc4kc")
-
-[node name="HeartsDisplay" type="Control" parent="CanvasLayer/GUI" unique_id=3953669]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("8_qxy0u")
-
-[node name="EmptyHearts" type="TextureRect" parent="CanvasLayer/GUI/HeartsDisplay" unique_id=19640213]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 8.0
-offset_right = 24.0
-offset_bottom = 24.0
-texture = ExtResource("9_excbq")
-expand_mode = 1
-stretch_mode = 1
-
-[node name="FullHearts" type="TextureRect" parent="CanvasLayer/GUI/HeartsDisplay" unique_id=889071386]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 8.0
-offset_right = 24.0
-offset_bottom = 24.0
-texture = ExtResource("10_iav0o")
-expand_mode = 1
-stretch_mode = 1
-
-[node name="FadeAway" type="ColorRect" parent="CanvasLayer/GUI" unique_id=1807341984]
-modulate = Color(1, 1, 1, 0)
-layout_mode = 0
-offset_right = 192.0
-offset_bottom = 128.0
-color = Color(0, 0, 0, 1)
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/GUI/FadeAway" unique_id=294425372]
-root_node = NodePath("../../../../Player/Camera2D")
-libraries/ = SubResource("AnimationLibrary_dnkej")
+[node name="GUI" parent="CanvasLayer" unique_id=1967645046 instance=ExtResource("6_s8va5")]
 
 [node name="Flag" type="Area2D" parent="." unique_id=281466559]
 position = Vector2(792, 72)

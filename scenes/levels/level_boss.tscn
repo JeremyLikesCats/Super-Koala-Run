@@ -1212,8 +1212,9 @@ libraries/ = SubResource("AnimationLibrary_7hcqv")
 script = ExtResource("7_sib15")
 metadata/_custom_type_script = "uid://chicamcjl05as"
 
-[node name="Player" parent="." unique_id=1536402110 instance=ExtResource("2_ix073")]
+[node name="Player" parent="." unique_id=1536402110 node_paths=PackedStringArray("GUI") instance=ExtResource("2_ix073")]
 position = Vector2(-424, 64)
+GUI = NodePath("../CanvasLayer/GUI")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Player" unique_id=628628054]
 root_node = NodePath("../..")
