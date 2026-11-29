@@ -12,4 +12,7 @@ func _process(delta: float) -> void:
 
 
 func _on_pressed() -> void:
+	PlayerData.current_health = PlayerData.max_health
+	PlayerData.leaves = 0
 	get_tree().change_scene_to_file("res://scenes/levels/level_1.tscn")
+	
