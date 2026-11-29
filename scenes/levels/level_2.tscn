@@ -129,6 +129,9 @@ size = Vector2(16, 16)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p4se4"]
 size = Vector2(16, 16)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kqcpd"]
+size = Vector2(0, 138)
+
 [node name="level_2" type="Node2D" unique_id=854472762]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=635249502]
@@ -307,13 +310,29 @@ scale = Vector2(2, 1)
 [node name="Beginning" type="Node2D" parent="." unique_id=1773835014]
 position = Vector2(40, 56)
 
-[node name="Flag" type="Area2D" parent="." unique_id=921067407]
+[node name="Flag" type="Area2D" parent="." unique_id=921067407 node_paths=PackedStringArray("player")]
 position = Vector2(1448, -24)
 script = ExtResource("15_ndlae")
 next_scene = ExtResource("16_v8d84")
+player = NodePath("../Player")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Flag" unique_id=2128656181]
 shape = SubResource("RectangleShape2D_p4se4")
+
+[node name="Walls" type="Node2D" parent="." unique_id=333644911]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Walls" unique_id=1209895531]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/StaticBody2D" unique_id=1037586175]
+position = Vector2(0, 59)
+shape = SubResource("RectangleShape2D_kqcpd")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Walls" unique_id=1076805472]
+position = Vector2(1520, -144)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/StaticBody2D2" unique_id=1716725467]
+position = Vector2(0, 59)
+shape = SubResource("RectangleShape2D_kqcpd")
 
 [connection signal="body_entered" from="Cloud/Area2D" to="Cloud" method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Cloud/Area2D" to="Cloud" method="_on_area_2d_body_exited"]

@@ -1,0 +1,628 @@
+[gd_scene format=3 uid="uid://cg0synd6uphag"]
+
+[ext_resource type="Script" uid="uid://b7vmpsfr6nfkr" path="res://scenes/dialogue.gd" id="1_tp716"]
+[ext_resource type="Texture2D" uid="uid://cu0ejpg0pn2hs" path="res://assets/GUI/Dialogue/Boxes/Koala_animation-Sheet.png" id="1_x1cjp"]
+[ext_resource type="Texture2D" uid="uid://cnvejssqv5kn1" path="res://assets/koala.png" id="2_tp716"]
+[ext_resource type="Texture2D" uid="uid://cjqmg7dlftmqw" path="res://assets/GUI/Dialogue/Characters/sedah_right-export.png" id="3_03vpb"]
+[ext_resource type="Texture2D" uid="uid://x8ktcrjr8ljy" path="res://assets/GUI/Dialogue/Boxes/box_left.png" id="4_ccu7b"]
+[ext_resource type="FontFile" uid="uid://cv6v8r6wsq8ii" path="res://fonts/monogram-extended.ttf" id="5_6xhvj"]
+[ext_resource type="Texture2D" uid="uid://cflv2uxmqr12o" path="res://assets/GUI/Dialogue/Boxes/box_right.png" id="6_sv5jy"]
+[ext_resource type="Texture2D" uid="uid://dnej7mdxplg43" path="res://assets/GUI/Dialogue/Boxes/sedah_box_1_left-Sheet.png" id="7_ocawk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_chq3d"]
+atlas = ExtResource("1_x1cjp")
+region = Rect2(0, 0, 192, 0)
+
+[sub_resource type="Animation" id="Animation_0k0xf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture:region")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 0, 192, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:texture:atlas")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_x1cjp")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:position:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_tp716"]
+resource_name = "character_turn_animation"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335, 0.5),
+"transitions": PackedFloat32Array(0.23325819, 0.23325826),
+"update": 0,
+"values": [Color(0.52156866, 0.52156866, 0.52156866, 0.9019608), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.23325822, 0.23325822),
+"update": 0,
+"values": [10.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_ccu7b"]
+resource_name = "is_character_turn"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_87wcp"]
+resource_name = "not_character_turn"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.521407, 0.521407, 0.521407, 0.9019608)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [10.0]
+}
+
+[sub_resource type="Animation" id="Animation_xumcf"]
+resource_name = "not_character_turn"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.2030631, 0.2679433),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.521407, 0.521407, 0.521407, 0.9019608)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.16493852, 0.07179365),
+"update": 0,
+"values": [0.0, 10.0]
+}
+
+[sub_resource type="Animation" id="Animation_1vnmc"]
+resource_name = "koala_left"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture:atlas")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_tp716")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:texture:region")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 0, 192, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_dslgd"]
+resource_name = "player_left_appear"
+length = 1.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture:region")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(0, 0, 192, 0), Rect2(192, 0, 192, 0), Rect2(384, 0, 192, 0), Rect2(576, 0, 192, 0), Rect2(768, 0, 192, 0), Rect2(960, 0, 192, 0), Rect2(1152, 0, 192, 0), Rect2(1344, 0, 192, 0), Rect2(1536, 0, 192, 0), Rect2(1728, 0, 192, 0), Rect2(1920, 0, 192, 0), Rect2(2112, 0, 192, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:texture:atlas")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_x1cjp")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0k0xf"]
+_data = {
+&"RESET": SubResource("Animation_0k0xf"),
+&"character_turn_transition": SubResource("Animation_tp716"),
+&"is_character_turn": SubResource("Animation_ccu7b"),
+&"not_character_turn": SubResource("Animation_87wcp"),
+&"not_character_turn_transition": SubResource("Animation_xumcf"),
+&"player": SubResource("Animation_1vnmc"),
+&"player_appear": SubResource("Animation_dslgd")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rpyox"]
+atlas = ExtResource("3_03vpb")
+region = Rect2(0, 0, 192, 0)
+
+[sub_resource type="Animation" id="Animation_7w7d8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture:atlas")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_03vpb")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_03vpb"]
+resource_name = "character_turn_animation"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335, 0.5),
+"transitions": PackedFloat32Array(0.23325822, 0.23325814),
+"update": 0,
+"values": [Color(0.52156866, 0.52156866, 0.52156866, 0.9019608), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.233, 0.23325822),
+"update": 0,
+"values": [10.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_6xhvj"]
+resource_name = "is_character_turn"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_x5qxs"]
+resource_name = "not_character_turn"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.52156866, 0.52156866, 0.52156866, 0.9019608)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [10.0]
+}
+
+[sub_resource type="Animation" id="Animation_xncab"]
+resource_name = "not_character_turn"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.20300002, 0.26799998),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.52156866, 0.52156866, 0.52156866, 0.9019608)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.164, 0.071699925),
+"update": 0,
+"values": [0.0, 10.0]
+}
+
+[sub_resource type="Animation" id="Animation_1dfrs"]
+resource_name = "sedah"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture:atlas")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_03vpb")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nx6ie"]
+_data = {
+&"RESET": SubResource("Animation_7w7d8"),
+&"character_turn_transition": SubResource("Animation_03vpb"),
+&"is_character_turn": SubResource("Animation_6xhvj"),
+&"not_character_turn": SubResource("Animation_x5qxs"),
+&"not_character_turn_transition": SubResource("Animation_xncab"),
+&"sedah": SubResource("Animation_1dfrs")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pgovj"]
+atlas = ExtResource("4_ccu7b")
+
+[sub_resource type="LabelSettings" id="LabelSettings_k73sm"]
+line_spacing = -3.0
+font = ExtResource("5_6xhvj")
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_bis03"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Box:texture:atlas")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("4_ccu7b")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Box:texture:region")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Box:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [60.0]
+}
+
+[sub_resource type="Animation" id="Animation_t7y64"]
+resource_name = "box_left_appear"
+length = 0.9
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Box:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.5, 0.9),
+"transitions": PackedFloat32Array(0.23325826, 1),
+"update": 0,
+"values": [60.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_hcdyb"]
+resource_name = "box_left"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Box:texture:atlas")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("4_ccu7b")]
+}
+
+[sub_resource type="Animation" id="Animation_pgovj"]
+resource_name = "box_right"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Box:texture:atlas")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("6_sv5jy")]
+}
+
+[sub_resource type="Animation" id="Animation_pwklc"]
+resource_name = "sedah_box_1_left"
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Box:texture:atlas")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("7_ocawk")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Box:texture:region")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Rect2(0, 0, 192, 0), Rect2(192, 0, 192, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ou52k"]
+resource_name = "sedah_box_1_right"
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Box:texture:atlas")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("7_ocawk")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Box:texture:region")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Rect2(0, 0, 192, 0), Rect2(192, 0, 192, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bis03"]
+_data = {
+&"RESET": SubResource("Animation_bis03"),
+&"appear": SubResource("Animation_t7y64"),
+&"box_left": SubResource("Animation_hcdyb"),
+&"box_right": SubResource("Animation_pgovj"),
+&"sedah_box_1_left": SubResource("Animation_pwklc"),
+&"sedah_box_1_right": SubResource("Animation_ou52k")
+}
+
+[node name="Dialogue" type="Control" unique_id=1561010427]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_tp716")
+
+[node name="CharacterLeft" type="TextureRect" parent="." unique_id=372356859]
+layout_mode = 0
+offset_right = 192.0
+offset_bottom = 128.0
+texture = SubResource("AtlasTexture_chq3d")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CharacterLeft" unique_id=623907013]
+libraries/ = SubResource("AnimationLibrary_0k0xf")
+
+[node name="CharacterRight" type="TextureRect" parent="." unique_id=281271230]
+layout_mode = 0
+offset_right = 192.0
+offset_bottom = 128.0
+texture = SubResource("AtlasTexture_rpyox")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CharacterRight" unique_id=610582427]
+libraries/ = SubResource("AnimationLibrary_nx6ie")
+
+[node name="Box" type="TextureRect" parent="." unique_id=1833609662]
+layout_mode = 0
+offset_top = 60.0
+offset_right = 192.0
+offset_bottom = 188.0
+texture = SubResource("AtlasTexture_pgovj")
+
+[node name="Label" type="Label" parent="Box" unique_id=1416403234]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 92.79715
+offset_right = 150.0
+offset_bottom = 115.79715
+label_settings = SubResource("LabelSettings_k73sm")
+autowrap_mode = 3
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Box" unique_id=866895516]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_bis03")

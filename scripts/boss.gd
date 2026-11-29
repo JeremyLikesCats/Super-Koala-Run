@@ -63,7 +63,7 @@ func _process(delta: float) -> void:
 			if amount_of_times_hit >= HIT_THRESHOLD:
 				animation_player.play("grow")
 				if knocked_player_back == false:
-					player.knockback(Vector2(0, -300))
+					player.knockback(Vector2(0, -410))
 					knocked_player_back = true
 				await animation_player.animation_finished
 				state = State.LEAPING_START
@@ -91,6 +91,7 @@ func _process(delta: float) -> void:
 			$AnimatedSprite2D.play("no_fire")
 			if not animation_player.is_playing():
 				position.x = move_toward(position.x, player.global_position.x, MOVE_TOWARD_PLAYER_SPEED * delta)
+				# BOUND POSITION
 				var collision_point = warning_line.to_local(raycast.get_collision_point())
 				warning_line.set_point_position(0, Vector2(collision_point.x - WARNING_LINE_LENGTH / 2, collision_point.y + warning_line.width / 2))
 				warning_line.set_point_position(1, Vector2(collision_point.x + WARNING_LINE_LENGTH / 2, collision_point.y + warning_line.width / 2))

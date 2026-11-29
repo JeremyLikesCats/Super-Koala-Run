@@ -7,6 +7,9 @@ extends Area2D
 @export var healthComponent: HealthComponent
 @export var sprite: AnimatedSprite2D
 
+var died = false
+const DIE_FALL_SPEED = 250
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	healthComponent.died.connect(die)
@@ -15,11 +18,14 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	position.x += velocity * delta
-	if velocity >= 0:
-		sprite.flip_h = false
+	if not died:
+		position.x += velocity * delta
+		if velocity >= 0:
+			sprite.flip_h = false
+		else:
+			sprite.flip_h = true
 	else:
-		sprite.flip_h = true
+		position.y += DIE_FALL_SPEED * delta
 
 
 func _on_area_entered(area: Area2D) -> void:
@@ -31,5 +37,6 @@ func _on_area_entered(area: Area2D) -> void:
 		velocity = -velocity
 
 func die():
-	queue_free()
+	died = true
+	$CollisionShape2D.queue_free()
 	

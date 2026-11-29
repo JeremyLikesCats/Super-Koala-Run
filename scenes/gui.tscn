@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bgfqy6744ovgh" path="res://scripts/hearts_display.gd" id="4_p54wi"]
 [ext_resource type="Texture2D" uid="uid://cjq4vd54aiy6m" path="res://assets/GUI/empty_heart.png" id="5_xki8e"]
 [ext_resource type="Texture2D" uid="uid://s4apyoxunkcn" path="res://assets/GUI/Heart.png" id="6_v3be1"]
+[ext_resource type="Texture2D" uid="uid://littg37xt56f" path="res://assets/Transition_animation-Sheet.png" id="7_7yii4"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_xqxrh"]
 font = ExtResource("2_7yii4")
@@ -139,6 +140,52 @@ _data = {
 &"undim": SubResource("Animation_f3p5f")
 }
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_k73sm"]
+atlas = ExtResource("7_7yii4")
+region = Rect2(0, 0, 192, 0)
+
+[sub_resource type="Animation" id="Animation_7yii4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture:region")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 0, 192, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_4yt8u"]
+resource_name = "close"
+length = 0.35
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture:region")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(0, 0, 192, 0), Rect2(192, 0, 192, 0), Rect2(384, 0, 192, 0), Rect2(576, 0, 192, 0), Rect2(768, 0, 192, 0), Rect2(960, 0, 192, 0), Rect2(1152, 0, 192, 0), Rect2(1344, 0, 192, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_p54wi"]
+resource_name = "open"
+length = 0.35
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xki8e"]
+_data = {
+&"RESET": SubResource("Animation_7yii4"),
+&"close": SubResource("Animation_4yt8u"),
+&"open": SubResource("Animation_p54wi")
+}
+
 [node name="GUI" type="Control" unique_id=1967645046]
 layout_mode = 3
 anchors_preset = 15
@@ -206,3 +253,12 @@ color = Color(0, 0, 0, 1)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="FadeAway" unique_id=1824138445]
 libraries/ = SubResource("AnimationLibrary_qupqx")
+
+[node name="Transition" type="TextureRect" parent="." unique_id=1509083975]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("AtlasTexture_k73sm")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Transition" unique_id=69386741]
+libraries/ = SubResource("AnimationLibrary_xki8e")

@@ -12,7 +12,8 @@ const METEOR_HEIGHT: int = -100
 @export var dialogue_node: Control
 var dialogue_box: AnimationPlayer
 var dialogue_label: Label
-var dialogue_character: AnimationPlayer
+var dialogue_character_left: AnimationPlayer
+var dialogue_character_right: AnimationPlayer
 
 @export var GUI: Control
 var fade_away_player: AnimationPlayer
@@ -33,26 +34,23 @@ var meteor_timer: float = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	dialogue_box = dialogue_node.get_node("Box/AnimationPlayer")
-	dialogue_character = dialogue_node.get_node("Character/AnimationPlayer")
-	dialogue_label = dialogue_node.get_node("Label")
+	dialogue_node.visible = false
 	MAP_WIDTH = $TileMapLayer.get_used_rect().size.x * 16
 	state = State.INITIAL
 	fade_away_player = GUI.get_node("FadeAway/AnimationPlayer")
 	door_node.get_node("Sprite").play("open")
-	show_dialogue()
-	show_dialogue_content(dialogues[dialogue_stage])
-
+	
+	# default the dialogue
+	dialogue_node.dialogue_character_right.play("not_character_turn")
+	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	match state:
 		State.INITIAL:
-			dialogue_node.visible = false
+			pass
 		State.DIALOGUE:
-			
 			player.can_move = false
-			dialogue_node.visible = true
 			if Input.is_action_just_pressed("dialogue_next"):
 				dialogue_stage += 1
 				if dialogue_stage >= len(dialogues):
@@ -62,7 +60,7 @@ func _process(delta: float) -> void:
 					hide_dialogue()
 					player.can_move = true
 				else:
-					show_dialogue_content(dialogues[dialogue_stage])
+					dialogue_node.show_dialogue_content(dialogues[dialogue_stage])
 			
 		State.STAGE_1:
 			match boss_node.state:
@@ -75,15 +73,6 @@ func _process(delta: float) -> void:
 							add_child(meteor)
 							meteor.global_position = Vector2(meteor_position, METEOR_HEIGHT)
 						meteor_timer = 0
-
-func show_dialogue_content(dialogue: Dialogue):
-	dialogue_label.text = dialogue.text
-	if dialogue.left_side == true:
-		dialogue_character.play(dialogue.character_id + "_left")
-		dialogue_box.play(dialogue.box_id + "_left")
-	else:
-		dialogue_character.play(dialogue.character_id + "_right")
-		dialogue_box.play(dialogue.box_id + "_right")
 
 func show_dialogue():
 	dialogue_node.visible = true
@@ -113,4 +102,14 @@ func _on_door_body_entered(body: Node2D) -> void:
 		await player.get_node("AnimationPlayer").animation_finished
 		fade_away_player.play("dim")
 		await fade_away_player.animation_finished
+		
+		
+		player.can_move = false
+		dialogue_node.dialogue_character_left.play("player_appear")
+		
+		dialogue_node.dialogue_box.play("appear")
+		dialogue_node.visible = true
+		
+		dialogue_node.dialogue_label.text = dialogues[0].text
+		await dialogue_node.dialogue_box.animation_finished
 		state = State.DIALOGUE
