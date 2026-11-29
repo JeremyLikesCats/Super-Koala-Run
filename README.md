@@ -14,3 +14,7 @@ So far, I've gotten some of the basics down, with the movement, enemies, and bas
 There are three enemies so far: the "snake" (which is no longer a godot logo!) the spiked turtle, which is a more dangerous version of the snake, and the "fireball", a new addition of week 6, which flies upwards from a pool of lava.
 
 ![Main menu](assets/StartScreenbackground.png)
+
+![Level 1](screenshots/level1.png)
+![Level 3](screenshots/level3.png)
+![Boss](screenshots/boss.png)
