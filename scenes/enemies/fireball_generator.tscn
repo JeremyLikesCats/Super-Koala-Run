@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dqprajhobvpx1"]
+
+[ext_resource type="Script" uid="uid://8pdcjocqcuff" path="res://fireball_generator.gd" id="1_1cjml"]
+
+[node name="FireballGenerator" type="Node2D" unique_id=1415659684]
+script = ExtResource("1_1cjml")

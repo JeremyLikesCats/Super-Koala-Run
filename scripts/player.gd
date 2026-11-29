@@ -45,6 +45,7 @@ var in_damage_cooldown = false
 # States
 var can_move = true
 var died = false
+var hit_by_fireball = false
 
 # Link with GUI
 @export var GUI: Control
@@ -107,7 +108,7 @@ func _physics_process(delta: float) -> void:
 		just_knocked_back = false
 	else:
 		if is_on_floor():
-			knocked_back = false		
+			knocked_back = false
 	
 	if just_jumped:
 		just_jumped = false
@@ -120,6 +121,9 @@ func _physics_process(delta: float) -> void:
 	else:
 		if is_on_floor():
 			bounced = false
+	
+	if is_on_floor():
+		hit_by_fireball = false
 	
 	# Apply knockback horizontal friction
 	if can_move:
@@ -208,7 +212,7 @@ func _on_area_entered(area: Area2D):
 		# Mario-like enemy hit
 		if not knocked_back:
 			if velocity.y > 0 and position.y < area.global_position.y:
-				if area.id != "spiked_turtle":
+				if area.id != "spiked_turtle" and area.id != "fireball":
 					velocity.y = BOUNCE_VELOCITY
 					area.healthComponent.take_damage(1)
 					print(area.healthComponent.current_health)
@@ -216,10 +220,13 @@ func _on_area_entered(area: Area2D):
 					bounced = true
 				else:
 					get_hit_by_enemy(area)
+					if area.id == "fireball":
+						hit_by_fireball = true
 			else:
 				get_hit_by_enemy(area)
 	elif area.is_in_group("Lava"):
-		health.take_damage(2)
+		if hit_by_fireball == false:
+			health.take_damage(2)
 		if not died:
 			position = beginning.position
 	elif area.is_in_group("Collectible"):
